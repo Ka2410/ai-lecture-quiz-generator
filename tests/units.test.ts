@@ -102,4 +102,6 @@ test("normalizeFlashcards clamps count and rejects malformed input", () => {
   }));
   assert.equal(normalizeFlashcards(tooMany, "Lecture text", 99).length, 30);
   assert.equal(normalizeFlashcards(tooMany, "Lecture text", 1).length, 5);
+  assert.equal(normalizeFlashcards(tooMany, "Lecture text", Number.NaN).length, 12);
+  assert.equal(normalizeFlashcards(tooMany, "Lecture text", Number.POSITIVE_INFINITY).length, 12);
 });
