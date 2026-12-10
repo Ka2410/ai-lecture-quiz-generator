@@ -2,7 +2,7 @@
 
 # 🎓 مُذاكِر | Mozaker
 
-### حوّل محاضرتك إلى امتحان ذكي. افهم أخطاءك. وذاكر بتركيز.
+### حوّل محاضرتك إلى امتحان ذكي. افهم أخطاءك. وذاكر بتركيز.\n\n<img src="public/og-image.svg" alt="Mozaker social preview" width="100%">
 
 **Upload a lecture. Generate a quiz. Learn from every answer.**
 
