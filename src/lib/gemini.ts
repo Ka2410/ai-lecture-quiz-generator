@@ -12,7 +12,7 @@ type CallOptions = {
 };
 
 const GOOGLE_BASE = "https://generativelanguage.googleapis.com/v1beta";
-const DEFAULT_MODEL = "gemini-2.5-flash";
+const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 
 // NEXT_PUBLIC_* بتتثبّت وقت البناء (مش أسرار: رابط الـ Worker عام)
 export const PROXY_URL: string = (process.env.NEXT_PUBLIC_PROXY_URL ?? "").replace(/\/+$/, "");

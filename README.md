@@ -37,7 +37,7 @@ npm run build && npm run preview
 | المتغير | الوصف |
 |---|---|
 | `NEXT_PUBLIC_PROXY_URL` | رابط الـ Worker (اختياري) |
-| `NEXT_PUBLIC_GEMINI_MODEL` | الموديل، الافتراضي `gemini-2.5-flash` |
+| `NEXT_PUBLIC_GEMINI_MODEL` | الموديل، الافتراضي `gemini-3.5-flash-lite` |
 
 ## الأوامر
 `npm run dev` • `npm run build` • `npm run lint` • `npm run typecheck` • `npm test`

@@ -48,7 +48,7 @@ import worker from "../worker/index.js";
 
 test("worker: blocks unknown origin, proxies with secret key", async () => {
   const env = { GEMINI_API_KEY: "SECRET", ALLOWED_ORIGINS: "https://ok.example", RATE_LIMIT: "2" };
-  const url = "https://w.example/v1beta/models/gemini-2.5-flash:generateContent";
+  const url = "https://w.example/v1beta/models/gemini-3.5-flash-lite:generateContent";
   const req = (origin: string) => new Request(url, { method: "POST", headers: { Origin: origin, "Content-Type": "application/json" }, body: "{}" });
 
   assert.equal((await worker.fetch(req("https://evil.example"), env)).status, 403);
