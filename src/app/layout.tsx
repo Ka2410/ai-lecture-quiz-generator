@@ -27,11 +27,12 @@ export const metadata: Metadata = {
     locale: "ar_EG",
     url: siteUrl,
     siteName: "مُذاكِر",
+    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "مُذاكِر: حوّل محاضرتك إلى امتحان ذكي" }],
     title: "مُذاكِر | حوّل محاضرتك إلى امتحان ذكي",
     description: "ارفع محاضرتك، ولّد امتحانك، واكتشف نقاط ضعفك بمساعدة الذكاء الاصطناعي.",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "مُذاكِر | امتحانات ذكية من محاضراتك",
     description: "حوّل محاضرتك إلى امتحان تفاعلي مع تصحيح وتحليل لمستواك.",
   },
