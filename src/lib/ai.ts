@@ -6,13 +6,20 @@ import type { Difficulty, ExamConfig, ExamQuestionType, PartialConfig, Question,
 const MAX_CONTENT_CHARS = 700_000;
 
 // ---------- 1) استخراج النص من PDF / صور ----------
-export async function extractTextFromFile(data: Buffer, mimeType: string, apiKey?: string): Promise<string> {
+function toBase64(buf: ArrayBuffer): string {
+  const bytes = new Uint8Array(buf);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
+export async function extractTextFromFile(data: ArrayBuffer, mimeType: string, apiKey?: string): Promise<string> {
   const prompt = `استخرج النص الكامل من هذا الملف (محاضرة) بالترتيب الذي يظهر فيه.
 - احتفظ بالعناوين والتقسيمات بشكل واضح (مثلاً بعلامات # للعناوين الرئيسية).
 - اكتب المعادلات والرموز بصيغة نصية واضحة.
 - للصور والرسوم التوضيحية: اكتب وصفاً قصيراً لها بين قوسين [ ].
 - لا تضف أي شرح أو تعليق من عندك، فقط محتوى الملف.`;
-  const parts: GeminiPart[] = [{ text: prompt }, { inline_data: { mime_type: mimeType, data: data.toString("base64") } }];
+  const parts: GeminiPart[] = [{ text: prompt }, { inline_data: { mime_type: mimeType, data: toBase64(data) } }];
   return (await callGemini(parts, { temperature: 0, maxOutputTokens: 65536, apiKey })).trim();
 }
 

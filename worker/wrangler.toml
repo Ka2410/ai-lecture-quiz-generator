@@ -1,0 +1,9 @@
+name = "mozaker-proxy"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# عدّل لدومين موقعك على GitHub Pages (الأصل فقط من غير مسار)
+ALLOWED_ORIGINS = "https://ka2410.github.io,http://localhost:3000"
+RATE_LIMIT = "15"
+# المفتاح مش هنا! بيتحط كـ secret: npx wrangler secret put GEMINI_API_KEY

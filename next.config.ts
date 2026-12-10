@@ -1,12 +1,11 @@
 import type { NextConfig } from "next";
 
+// نسخة ثابتة (static export) لـ GitHub Pages. BASE_PATH بيتضبط في الـ workflow (/اسم-الـrepo)
 const nextConfig: NextConfig = {
-  output: "standalone",
-  poweredByHeader: false,
-  experimental: {
-    // رفع ملفات المحاضرات (حتى 25MB)
-    proxyClientMaxBodySize: "30mb",
-  },
+  output: "export",
+  basePath: process.env.BASE_PATH || "",
+  trailingSlash: true,
+  images: { unoptimized: true },
 };
 
 export default nextConfig;

@@ -17,9 +17,9 @@ export default function KeyDialog({ initial, hasServerKey, onSave, onClose }: Pr
         <h2 className="font-serif text-2xl font-semibold">مفتاح Gemini الخاص بيك</h2>
         <p className="mt-2 text-sm leading-7 text-muted">
           {hasServerKey
-            ? "التطبيق شغال بمفتاح افتراضي. لو حطيت مفتاحك هيتستخدم هو بدل الافتراضي، ومحدش غيرك بيستهلك منه."
+            ? "التطبيق شغال بمفتاح مشترك محدود. لو حطيت مفتاحك هيتستخدم هو بدله، وبيفضل ليك أنت بس."
             : "محتاج مفتاح Gemini عشان التطبيق يشتغل. هات واحد مجاني من aistudio.google.com/apikey."}{" "}
-          المفتاح بيتخزن في متصفحك بس ومش بيتحفظ على السيرفر.
+          المفتاح بيتخزن في متصفحك بس وبيتبعت مباشرة لـ Google، ومش بنشوفه.
         </p>
         <input
           type="password"

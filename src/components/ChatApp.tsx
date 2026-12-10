@@ -7,7 +7,10 @@ import KeyDialog from "./KeyDialog";
 import Markdown from "./Markdown";
 import ResultCard from "./ResultCard";
 import Sparkle from "./Sparkle";
+import { chatTurn, generateExamQuestions, gradeShortAnswers } from "@/lib/ai";
 import { isCompleteConfig } from "@/lib/config";
+import { HAS_PROXY } from "@/lib/gemini";
+import { extractLecture } from "@/lib/lecture";
 import { DIFFICULTY_LABELS, displayAnswer, QUESTION_TYPE_LABELS } from "@/lib/exam-shared";
 import { gradeObjective, weakTopicsOf } from "@/lib/scoring";
 import type {
@@ -75,7 +78,6 @@ export default function ChatApp() {
   const [busy, setBusy] = useState<Busy>("");
   const [error, setError] = useState("");
   const [userKey, setUserKey] = useState<string>(loadKey);
-  const [hasServerKey, setHasServerKey] = useState<boolean | null>(null);
   const [showKey, setShowKey] = useState(false);
   const bottom = useRef<HTMLDivElement>(null);
   const gradingRef = useRef(false);
@@ -92,27 +94,10 @@ export default function ChatApp() {
   }, [s]);
 
   useEffect(() => {
-    fetch("/api/config")
-      .then((r) => r.json())
-      .then((d) => setHasServerKey(Boolean(d.hasServerKey)))
-      .catch(() => setHasServerKey(true));
-  }, []);
-
-  useEffect(() => {
     bottom.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [s.messages.length, busy, s.showCard]);
 
-  async function post<T>(url: string, body: BodyInit, json: boolean): Promise<T> {
-    const headers: Record<string, string> = {};
-    if (json) headers["Content-Type"] = "application/json";
-    if (userKey) headers["x-gemini-key"] = userKey;
-    const res = await fetch(url, { method: "POST", headers, body });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || "حصل خطأ غير متوقع");
-    return data as T;
-  }
-
-  const needsKey = hasServerKey === false && !userKey;
+  const needsKey = !HAS_PROXY && !userKey;
 
   // ---------- الشات ----------
   async function callChat(phase: S["phase"]) {
@@ -122,25 +107,15 @@ export default function ChatApp() {
     setError("");
     try {
       const last = cur.results[cur.results.length - 1];
-      const data = await post<{
-        reply: string;
-        suggestions: string[];
-        updates: PartialConfig;
-        config: PartialConfig;
-        action: "none" | "generate";
-        focus: "all" | "weak";
-      }>(
-        "/api/chat",
-        JSON.stringify({
-          phase,
-          messages: cur.messages.filter((m) => m.resultIndex === undefined).map(({ role, content }) => ({ role, content })),
-          config: cur.config,
-          lectureTitle: cur.lecture.title,
-          lectureContent: cur.lecture.content.slice(0, phase === "review" ? 120_000 : 5_000),
-          digest: phase === "review" && last ? buildDigest(last) : undefined,
-        }),
-        true,
-      );
+      const data = await chatTurn({
+        phase,
+        messages: cur.messages.filter((m) => m.resultIndex === undefined).map(({ role, content }) => ({ role, content })),
+        config: cur.config,
+        lectureTitle: cur.lecture.title,
+        lectureContent: cur.lecture.content.slice(0, phase === "review" ? 120_000 : 5_000),
+        digest: phase === "review" && last ? buildDigest(last) : undefined,
+        apiKey: userKey || undefined,
+      });
       update((p) => ({
         ...p,
         messages: [...p.messages, msg("assistant", data.reply, { suggestions: data.suggestions })],
@@ -179,10 +154,7 @@ export default function ChatApp() {
       }
       setBusy("extract");
       try {
-        const form = new FormData();
-        if (file) form.append("file", file);
-        else form.append("text", text);
-        const lecture = await post<Lecture>("/api/extract", form, false);
+        const lecture = await extractLecture({ file, text, apiKey: userKey || undefined });
         const userText = file && text ? text : "";
         update((p) => ({
           ...p,
@@ -226,30 +198,27 @@ export default function ChatApp() {
     try {
       const lastWeak = cur.results[cur.results.length - 1]?.weakTopics ?? [];
       const avoid = cur.results.flatMap((r) => r.graded.map((g) => g.question.prompt)).slice(-40);
-      const data = await post<{ questions: Question[] }>(
-        "/api/generate",
-        JSON.stringify({
-          content: cur.lecture.content,
-          config,
-          focusTopics: focus === "weak" && lastWeak.length ? lastWeak.slice(0, 5) : undefined,
-          avoidPrompts: avoid,
-        }),
-        true,
-      );
+      const questions = await generateExamQuestions({
+        content: cur.lecture.content,
+        config,
+        focusTopics: focus === "weak" && lastWeak.length ? lastWeak.slice(0, 5) : undefined,
+        avoidPrompts: avoid,
+        apiKey: userKey || undefined,
+      });
       const startedAt = nowMs();
       gradingRef.current = false;
       update((p) => ({
         ...p,
         showCard: false,
         exam: {
-          questions: data.questions,
-          config: { ...config, count: data.questions.length },
+          questions,
+          config: { ...config, count: questions.length },
           startedAt,
           deadline: startedAt + config.minutes * 60_000,
           answers: {},
           current: 0,
         },
-        messages: [...p.messages, msg("assistant", `جهّزت ${data.questions.length} سؤال. الوقت ${config.minutes} دقيقة، والتايمر بيبدأ دلوقتي. بالتوفيق! 🍀`)],
+        messages: [...p.messages, msg("assistant", `جهّزت ${questions.length} سؤال. الوقت ${config.minutes} دقيقة، والتايمر بيبدأ دلوقتي. بالتوفيق! 🍀`)],
       }));
     } catch (e) {
       setError(e instanceof Error ? e.message : "تعذر توليد الامتحان");
@@ -274,12 +243,7 @@ export default function ChatApp() {
     let aiFailed = false;
     if (shortItems.length) {
       try {
-        const headers: Record<string, string> = { "Content-Type": "application/json" };
-        if (userKey) headers["x-gemini-key"] = userKey;
-        const res = await fetch("/api/grade", { method: "POST", headers, body: JSON.stringify({ items: shortItems }) });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error);
-        shortResults = data.results;
+        shortResults = await gradeShortAnswers(shortItems, userKey || undefined);
       } catch {
         aiFailed = true;
       }
@@ -410,7 +374,7 @@ export default function ChatApp() {
           {busy && <Typing label={BUSY_LABEL[busy]} />}
           {error && <ErrorBox text={error} />}
           <p className="mt-6 text-center text-xs text-muted">
-            مفيش أي حاجة بتتحفظ على السيرفر. كل شيء بيتمسح لما تقفل التاب.
+            كل حاجة بتحصل في متصفحك ومفيش حاجة بتتحفظ. بتتمسح لما تقفل التاب.
           </p>
         </main>
       ) : (
@@ -488,7 +452,7 @@ export default function ChatApp() {
         />
       )}
 
-      {showKey && <KeyDialog initial={userKey} hasServerKey={hasServerKey !== false} onSave={saveKey} onClose={() => setShowKey(false)} />}
+      {showKey && <KeyDialog initial={userKey} hasServerKey={HAS_PROXY} onSave={saveKey} onClose={() => setShowKey(false)} />}
     </div>
   );
 }
