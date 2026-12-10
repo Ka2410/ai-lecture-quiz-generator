@@ -35,7 +35,16 @@ export default function ResultCard({ result, history = [], onPracticeWeak }: { r
         </div>
       </div>
 
-      {history.length > 0 && (\n        <section className="mt-5 grid grid-cols-3 gap-2 border-t border-line pt-4 text-center">\n          <div className="rounded-2xl bg-surface2 p-3"><p className="text-xl font-semibold tabular-nums">{history.length}</p><p className="text-xs text-muted">امتحانات مكتملة</p></div>\n          <div className="rounded-2xl bg-surface2 p-3"><p className="text-xl font-semibold tabular-nums">{average}%</p><p className="text-xs text-muted">متوسط الأداء</p></div>\n          <div className="rounded-2xl bg-surface2 p-3"><p className="text-xl font-semibold tabular-nums">{trend === null ? "—" : `${trend > 0 ? "+" : ""}${trend}%`}</p><p className="text-xs text-muted">التغير عن السابق</p></div>\n          <p className="col-span-3 text-start text-xs text-muted">التحليلات محسوبة محليًا من محاولات هذه الجلسة فقط.</p>\n        </section>\n      )}\n\n      {topics.length > 0 && (
+      {history.length > 0 && (
+        <section className="mt-5 grid grid-cols-3 gap-2 border-t border-line pt-4 text-center">
+          <div className="rounded-2xl bg-surface2 p-3"><p className="text-xl font-semibold tabular-nums">{history.length}</p><p className="text-xs text-muted">امتحانات مكتملة</p></div>
+          <div className="rounded-2xl bg-surface2 p-3"><p className="text-xl font-semibold tabular-nums">{average}%</p><p className="text-xs text-muted">متوسط الأداء</p></div>
+          <div className="rounded-2xl bg-surface2 p-3"><p className="text-xl font-semibold tabular-nums">{trend === null ? "—" : `${trend > 0 ? "+" : ""}${trend}%`}</p><p className="text-xs text-muted">التغير عن السابق</p></div>
+          <p className="col-span-3 text-start text-xs text-muted">التحليلات محسوبة محليًا من محاولات هذه الجلسة فقط.</p>
+        </section>
+      )}
+
+      {topics.length > 0 && (
         <section className="mt-5 border-t border-line pt-4" aria-labelledby="topic-analysis-title">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
