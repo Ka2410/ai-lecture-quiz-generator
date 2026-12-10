@@ -1,12 +1,20 @@
 import type { ExamResult } from "@/lib/types";
 import { displayAnswer } from "@/lib/exam-shared";
 
-export default function ResultCard({ result }: { result: ExamResult }) {
+export default function ResultCard({ result, onPracticeWeak }: { result: ExamResult; onPracticeWeak?: () => void }) {
   const percent = result.total > 0 ? Math.round((result.score / result.total) * 100) : 0;
   const correct = result.graded.filter((g) => g.points >= 0.999).length;
   const partial = result.graded.filter((g) => g.points > 0 && g.points < 0.999).length;
   const wrong = result.graded.length - correct - partial;
   const tone = percent >= 75 ? "text-ok" : percent >= 50 ? "text-warn" : "text-bad";
+  const topics = Object.values(result.graded.reduce<Record<string, { total: number; earned: number; count: number }>>((acc, item) => {
+    const name = item.question.topic?.trim() || "موضوع عام";
+    acc[name] ??= { total: 0, earned: 0, count: 0 };
+    acc[name].total += 1;
+    acc[name].earned += item.points;
+    acc[name].count += 1;
+    return acc;
+  }, {})).map((topic, index) => ({ ...topic, name: Object.keys(result.graded.reduce<Record<string, number>>((a, item) => { const n = item.question.topic?.trim() || "موضوع عام"; a[n] = (a[n] ?? 0) + 1; return a; }, {}))[index] })).sort((a, b) => a.earned / a.count - b.earned / b.count);
 
   return (
     <div className="fade-up rounded-3xl border border-line bg-surface p-5">
@@ -24,6 +32,28 @@ export default function ResultCard({ result }: { result: ExamResult }) {
           <div className="rounded-2xl bg-bad-soft p-2.5 text-bad"><p className="text-xl font-semibold">{wrong}</p>غلط</div>
         </div>
       </div>
+
+      {topics.length > 0 && (
+        <section className="mt-5 border-t border-line pt-4" aria-labelledby="topic-analysis-title">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 id="topic-analysis-title" className="font-semibold">تحليل مستواك حسب الموضوع</h3>
+              <p className="mt-1 text-xs text-muted">اعرف إيه اللي محتاج مراجعة قبل الامتحان الجاي.</p>
+            </div>
+            {result.weakTopics.length > 0 && <span className="rounded-full bg-warn-soft px-3 py-1 text-xs font-medium text-warn">{result.weakTopics.length} نقاط محتاجة تركيز</span>}
+          </div>
+          <div className="mt-3 grid gap-3">
+            {topics.slice(0, 6).map((topic) => {
+              const score = Math.round((topic.earned / topic.count) * 100);
+              return <div key={topic.name}>
+                <div className="mb-1 flex items-center justify-between gap-3 text-sm"><span className="min-w-0 truncate">{topic.name}</span><span className="shrink-0 text-muted tabular-nums">{score}%</span></div>
+                <div className="h-2 overflow-hidden rounded-full bg-surface2"><div className={`h-full rounded-full ${score >= 75 ? "bg-ok" : score >= 50 ? "bg-warn" : "bg-bad"}`} style={{ width: `${score}%` }} /></div>
+              </div>;
+            })}
+          </div>
+          {onPracticeWeak && result.weakTopics.length > 0 && <button type="button" onClick={onPracticeWeak} className="mt-4 w-full rounded-full bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:bg-accent-hover">🎯 امتحنّي في نقاط ضعفي</button>}
+        </section>
+      )}
 
       <details className="mt-4 border-t border-line pt-3">
         <summary className="cursor-pointer text-sm font-medium text-accent">مراجعة كل الأسئلة</summary>
