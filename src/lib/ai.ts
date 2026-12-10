@@ -1,3 +1,4 @@
+import { normalizeFlashcards } from "./flashcards.ts";
 import { shuffle } from "./utils.ts";
 import { callGemini, GeminiError, parseModelJson, type GeminiPart } from "./gemini.ts";
 import { sanitizeConfig, isCompleteConfig } from "./config.ts";
@@ -269,16 +270,7 @@ ${content}
 === نهاية المحاضرة ===`;
   const raw = await callGemini([{ text: prompt }], { json: true, temperature: 0.4, maxOutputTokens: 16384, apiKey: params.apiKey });
   const parsed = parseModelJson<{ cards?: Array<Record<string, unknown>> }>(raw);
-  const cards: Flashcard[] = [];
-  for (const item of Array.isArray(parsed.cards) ? parsed.cards : []) {
-    const front = typeof item.front === "string" ? item.front.trim() : "";
-    const back = typeof item.back === "string" ? item.back.trim() : "";
-    const topic = typeof item.topic === "string" && item.topic.trim() ? item.topic.trim().slice(0, 40) : "عام";
-    const rawExcerpt = typeof item.sourceExcerpt === "string" ? item.sourceExcerpt.trim() : "";
-    const sourceExcerpt = rawExcerpt.length >= 12 && content.toLocaleLowerCase().includes(rawExcerpt.toLocaleLowerCase()) ? rawExcerpt : undefined;
-    if (!front || !back || front.length > 500 || back.length > 1200) continue;
-    cards.push({ id: cards.length + 1, front, back, topic, sourceExcerpt });
-  }
+  const cards = normalizeFlashcards(parsed.cards, content, count);
   if (!cards.length) throw new GeminiError("ماقدرتش أجهّز بطاقات موثوقة من المحاضرة. جرّب تاني.");
-  return cards.slice(0, count).map((card, index) => ({ ...card, id: index + 1 }));
+  return cards;
 }
