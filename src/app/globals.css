@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* ألوان وتصميم مستوحى من واجهة Claude: بيج دافي + لمسة ترابية */
+:root {
+  --bg: #faf9f5;
+  --surface: #ffffff;
+  --surface-2: #f0eee6;
+  --fg: #1f1e1d;
+  --muted: #73726c;
+  --line: #e6e3d8;
+  --accent: #c96442;
+  --accent-hover: #b5563a;
+  --accent-soft: #f7e6dd;
+  --ok: #3f7d58;
+  --ok-soft: #e3f0e7;
+  --bad: #b3402f;
+  --bad-soft: #f8e4e0;
+  --warn: #a8761b;
+  --warn-soft: #f6ecd3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #262624;
+    --surface: #30302e;
+    --surface-2: #3a3a37;
+    --fg: #faf9f5;
+    --muted: #a6a39a;
+    --line: #444441;
+    --accent: #d97757;
+    --accent-hover: #e48b6d;
+    --accent-soft: #4a352d;
+    --ok: #7bc496;
+    --ok-soft: #2b3f33;
+    --bad: #ee8c7c;
+    --bad-soft: #4a2e29;
+    --warn: #e3b55c;
+    --warn-soft: #473a20;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+  --font-serif: "Noto Naskh Arabic", "Amiri", Georgia, "Times New Roman", serif;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+textarea,
+input,
+button {
+  font-family: inherit;
+}
+::selection {
+  background: var(--accent-soft);
+}
+
+@keyframes pulse-dot {
+  0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+.dot { animation: pulse-dot 1.2s infinite ease-in-out; }
+.dot:nth-child(2) { animation-delay: 0.15s; }
+.dot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up { animation: fade-up 0.25s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dot, .fade-up { animation: none; }
+}
