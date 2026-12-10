@@ -1,12 +1,15 @@
 import type { ExamResult } from "@/lib/types";
 import { displayAnswer } from "@/lib/exam-shared";
 
-export default function ResultCard({ result, onPracticeWeak }: { result: ExamResult; onPracticeWeak?: () => void }) {
+export default function ResultCard({ result, history = [], onPracticeWeak }: { result: ExamResult; history?: ExamResult[]; onPracticeWeak?: () => void }) {
   const percent = result.total > 0 ? Math.round((result.score / result.total) * 100) : 0;
   const correct = result.graded.filter((g) => g.points >= 0.999).length;
   const partial = result.graded.filter((g) => g.points > 0 && g.points < 0.999).length;
   const wrong = result.graded.length - correct - partial;
   const tone = percent >= 75 ? "text-ok" : percent >= 50 ? "text-warn" : "text-bad";
+  const percentages = history.map((item) => item.total ? Math.round((item.score / item.total) * 100) : 0);
+  const average = percentages.length ? Math.round(percentages.reduce((sum, value) => sum + value, 0) / percentages.length) : 0;
+  const trend = percentages.length > 1 ? percentages[percentages.length - 1] - percentages[percentages.length - 2] : null;
   const topics = Object.entries(result.graded.reduce<Record<string, { earned: number; count: number }>>((acc, item) => {
     const name = item.question.topic?.trim() || "موضوع عام";
     acc[name] ??= { earned: 0, count: 0 };
@@ -32,7 +35,7 @@ export default function ResultCard({ result, onPracticeWeak }: { result: ExamRes
         </div>
       </div>
 
-      {topics.length > 0 && (
+      {history.length > 0 && (\n        <section className="mt-5 grid grid-cols-3 gap-2 border-t border-line pt-4 text-center">\n          <div className="rounded-2xl bg-surface2 p-3"><p className="text-xl font-semibold tabular-nums">{history.length}</p><p className="text-xs text-muted">امتحانات مكتملة</p></div>\n          <div className="rounded-2xl bg-surface2 p-3"><p className="text-xl font-semibold tabular-nums">{average}%</p><p className="text-xs text-muted">متوسط الأداء</p></div>\n          <div className="rounded-2xl bg-surface2 p-3"><p className="text-xl font-semibold tabular-nums">{trend === null ? "—" : `${trend > 0 ? "+" : ""}${trend}%`}</p><p className="text-xs text-muted">التغير عن السابق</p></div>\n          <p className="col-span-3 text-start text-xs text-muted">التحليلات محسوبة محليًا من محاولات هذه الجلسة فقط.</p>\n        </section>\n      )}\n\n      {topics.length > 0 && (
         <section className="mt-5 border-t border-line pt-4" aria-labelledby="topic-analysis-title">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -72,7 +75,7 @@ export default function ResultCard({ result, onPracticeWeak }: { result: ExamRes
                 <p className="mt-2"><span className="text-muted">إجابتك: </span>{displayAnswer(q, g.userAnswer)}</p>
                 {!ok && <p><span className="text-muted">الصح: </span>{displayAnswer(q, q.correctAnswer)}</p>}
                 {g.feedback && <p className="mt-1 text-muted">{g.feedback}</p>}
-                {q.explanation && <p className="mt-1 text-muted">💡 {q.explanation}</p>}
+                {q.explanation && <p className="mt-1 text-muted">💡 {q.explanation}</p>}\n                {q.sourceExcerpt && <p className="mt-2 rounded-xl border border-line bg-surface p-3 text-xs leading-6 text-muted">📚 من المحاضرة: «{q.sourceExcerpt}»{q.sourceHeading ? ` · ${q.sourceHeading}` : ""}</p>}\n                {!q.sourceExcerpt && <p className="mt-2 text-xs text-muted">لم يتم التحقق من اقتباس داعم لهذا السؤال.</p>}
               </li>
             );
           })}
