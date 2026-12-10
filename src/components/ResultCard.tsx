@@ -84,7 +84,9 @@ export default function ResultCard({ result, history = [], onPracticeWeak }: { r
                 <p className="mt-2"><span className="text-muted">إجابتك: </span>{displayAnswer(q, g.userAnswer)}</p>
                 {!ok && <p><span className="text-muted">الصح: </span>{displayAnswer(q, q.correctAnswer)}</p>}
                 {g.feedback && <p className="mt-1 text-muted">{g.feedback}</p>}
-                {q.explanation && <p className="mt-1 text-muted">💡 {q.explanation}</p>}\n                {q.sourceExcerpt && <p className="mt-2 rounded-xl border border-line bg-surface p-3 text-xs leading-6 text-muted">📚 من المحاضرة: «{q.sourceExcerpt}»{q.sourceHeading ? ` · ${q.sourceHeading}` : ""}</p>}\n                {!q.sourceExcerpt && <p className="mt-2 text-xs text-muted">لم يتم التحقق من اقتباس داعم لهذا السؤال.</p>}
+                {q.explanation && <p className="mt-1 text-muted">💡 {q.explanation}</p>}
+                {q.sourceExcerpt && <p className="mt-2 rounded-xl border border-line bg-surface p-3 text-xs leading-6 text-muted">📚 من المحاضرة: «{q.sourceExcerpt}»{q.sourceHeading ? ` · ${q.sourceHeading}` : ""}</p>}
+                {!q.sourceExcerpt && <p className="mt-2 text-xs text-muted">لم يتم التحقق من اقتباس داعم لهذا السؤال.</p>}
               </li>
             );
           })}
