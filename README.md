@@ -1,191 +1,143 @@
-<!--
-  Mozaker | AI Lecture Quiz Generator
-  Keep this README accurate: only document features that exist in the code.
--->
-
 <div align="center">
 
 # 🎓 مُذاكِر | Mozaker
 
-### Turn your lecture into a focused exam. Learn from every answer.
+### حوّل محاضرتك إلى امتحان ذكي. افهم أخطاءك. وذاكر بتركيز.
 
-**Upload your lecture. Build your quiz. Beat your weak points.**
+**Upload a lecture. Generate a quiz. Learn from every answer.**
 
-<p>
-  <a href="https://ka2410.github.io/ai-lecture-quiz-generator/"><strong>🚀 Open the live app</strong></a>
-  ·
-  <a href="https://github.com/Ka2410/ai-lecture-quiz-generator/issues">Report a bug</a>
-  ·
-  <a href="https://github.com/Ka2410/ai-lecture-quiz-generator/discussions">Join the discussion</a>
-</p>
+[🚀 جرّب التطبيق](https://ka2410.github.io/ai-lecture-quiz-generator/) · [🐛 بلّغ عن مشكلة](https://github.com/Ka2410/ai-lecture-quiz-generator/issues/new?template=bug_report.yml) · [💡 اقترح ميزة](https://github.com/Ka2410/ai-lecture-quiz-generator/issues/new?template=feature_request.yml)
 
 <p>
-  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-16-black?logo=next.js">
-  <img alt="React" src="https://img.shields.io/badge/React-19-149ECA?logo=react">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript">
-  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss">
-  <img alt="AI" src="https://img.shields.io/badge/AI-Google_Gemini-8E75B2?logo=googlegemini">
-  <img alt="Deploy" src="https://img.shields.io/badge/Deploy-GitHub_Pages-222?logo=github">
+  <a href="https://github.com/Ka2410/ai-lecture-quiz-generator/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Ka2410/ai-lecture-quiz-generator?style=for-the-badge&logo=github&label=Stars"></a>
+  <a href="https://github.com/Ka2410/ai-lecture-quiz-generator/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/Ka2410/ai-lecture-quiz-generator/ci.yml?branch=main&style=for-the-badge&label=CI"></a>
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript">
+  <img alt="Gemini" src="https://img.shields.io/badge/AI-Gemini-8E75B2?style=for-the-badge&logo=googlegemini">
 </p>
 
-<p>
-  <a href="#-why-mozaker">Why Mozaker</a> ·
-  <a href="#-features">Features</a> ·
-  <a href="#-quick-start">Quick start</a> ·
-  <a href="#-how-it-works">How it works</a> ·
-  <a href="#-documentation">Docs</a> ·
-  <a href="#-contributing">Contributing</a>
-</p>
+[Features](#-what-mozaker-does) · [How it works](#-how-it-works) · [Run locally](#-run-locally) · [Privacy](#-privacy--api-keys) · [Contributing](#-contributing)
 
 </div>
 
 ---
 
-## 💡 Why Mozaker?
+## 💡 What Mozaker does
 
-Reading a lecture again and again does not always reveal what you actually understand. **Mozaker turns your own study material into an interactive practice session**, then helps you understand mistakes and focus on topics that need more work.
+Studying a lecture is one thing. Knowing what you actually understood is another.
 
-It is designed for students who want to move from passive reading to active practice, without manually writing every question.
+**Mozaker** is an Arabic-first study assistant that turns lecture material into timed practice exams. It helps learners move from passive reading to active recall, review mistakes, and focus on weaker topics.
 
 ## ✨ Features
 
-| Feature | What you can do |
+| Feature | Details |
 | --- | --- |
-| 📄 Lecture input | Upload PDF, PNG, JPG, WEBP, TXT or MD files, or paste lecture text. |
-| 💬 Conversational setup | Tell the AI what kind of exam you need, or use suggested prompts. |
-| 🎛️ Exam customization | Choose question count, question type and difficulty. |
-| ⏱️ Focus mode | Take the generated exam in a full-screen interface with a timer. |
-| 🧠 Smart review | Get your result, explanations and feedback after submission. |
-| 🎯 Weak-topic practice | Identify weaker topics and generate a focused follow-up exam. |
-| 🔁 Keep learning | Ask questions about the lecture and request a harder practice round. |
-| 🌗 Comfortable interface | Arabic RTL layout, responsive design and light/dark appearance. |
-
-> Supported upload formats and limits are enforced by the app. The current README documents a maximum upload size of 15 MB.
+| 📚 Bring your material | Upload PDF, PNG, JPG, WEBP, TXT or Markdown, or paste lecture text. |
+| 🤖 AI exam setup | Describe the exam you need in a conversational interface. |
+| 🎚️ Choose your challenge | Configure question count, question type and difficulty. |
+| ⏱️ Timed exam mode | Answer in a focused full-screen interface with a countdown. |
+| 🧭 Question navigator | Jump between numbered questions and see which ones are answered. |
+| 📊 Result breakdown | Review your score, correct answers, partial answers and mistakes. |
+| 🎯 Weak-topic practice | See topic-level performance and generate a focused follow-up exam. |
+| 🌍 Arabic-first UI | RTL layout with responsive screens and warm light/dark color tokens. |
 
 ## 🧭 How it works
 
 ```mermaid
 flowchart TD
-    A[Upload a lecture or paste text] --> B[Choose exam settings in chat]
+    A[Upload PDF, image or text] --> B[Set exam preferences]
     B --> C[Gemini generates questions]
     C --> D[Take the timed exam]
     D --> E[Submit answers]
     E --> F[Review score and explanations]
-    F --> G[Practice weak topics or ask the AI]
+    F --> G[Practice weaker topics]
     G --> B
 ```
 
-## 🚀 Quick start
+## 🚀 Try it
 
-### Try it online
+**[Open the live app →](https://ka2410.github.io/ai-lecture-quiz-generator/)**
 
-**[Open Mozaker](https://ka2410.github.io/ai-lecture-quiz-generator/)**
+The project is deployed as a static site using GitHub Pages. Depending on the deployment configuration, you can use a personal Gemini API key or the configured proxy.
 
-The app is published through GitHub Pages. On first use, configure your Gemini API key if you are using the personal-key mode. Never share your API key or commit it to this repository.
+## 🧑‍💻 Run locally
 
-### Run locally
+### Requirements
 
-**Requirements:** Node.js 20 or newer and npm.
+- Node.js 20 or newer
+- npm
+
+### Setup
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/Ka2410/ai-lecture-quiz-generator.git
-
-# 2. Enter the project
 cd ai-lecture-quiz-generator
-
-# 3. Install dependencies
 npm install
-
-# 4. Start the development server
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-### Available commands
+### Useful commands
 
-| Command | Purpose |
+| Command | Description |
 | --- | --- |
-| `npm run dev` | Start the local development server |
-| `npm run build` | Create the production static export |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build the static production site |
 | `npm run preview` | Preview the generated `out` directory |
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Run TypeScript checks |
-| `npm test` | Run the Node.js test suite |
+| `npm test` | Run automated tests |
 
-## 🔐 API key and privacy model
+## 🔐 Privacy & API keys
 
-Mozaker supports two ways to connect to Gemini:
+Mozaker can connect to Gemini in two ways:
 
-### 1. Personal API key
+1. **Personal key:** the key is saved in the browser's `localStorage` and requests are sent to Google Gemini.
+2. **Configured proxy:** the browser sends requests to the configured proxy endpoint, which is expected to keep its Gemini credential server-side.
 
-You provide your own Gemini API key in the app. The key is stored in your browser and requests are sent to Google directly.
+A few important details:
 
-### 2. Optional Cloudflare Worker proxy
+- Lecture, chat, exam and result state are stored in the current browser tab's `sessionStorage`. This is not cloud sync or permanent account history.
+- A personal API key remains in browser storage until removed or browser data is cleared. Avoid using this mode on shared devices.
+- AI requests send the relevant lecture content and prompt to Google Gemini directly or through the configured proxy.
+- A public proxy endpoint is not private merely because its API key is stored server-side. Apply usage limits, monitoring and abuse controls.
+- Never commit API keys, tokens, credentials or private environment files.
+- Do not upload confidential material unless you are comfortable with the AI provider's data handling.
 
-A Cloudflare Worker can hold the Gemini key as a server-side Secret and forward requests. This avoids placing the shared key in the static website bundle.
+See [SECURITY.md](SECURITY.md) and the [Cloudflare Worker guide](worker/README.md).
 
-**Important security notes**
-- Never commit a real API key, token, password or private environment file.
-- Do not put secrets in `NEXT_PUBLIC_*` variables. These values are exposed to the browser.
-- A public proxy URL can still be abused. Origin checks and rate limits reduce risk but are not a complete abuse-prevention system.
-- The current app stores lecture, chat, exam and result state in the browser's `sessionStorage`; this is session-scoped browser storage, not a cloud account or permanent database.
-- Review Google's Gemini API terms and data handling before uploading confidential or sensitive material.
+## 🧱 Built with
 
-See the [Cloudflare Worker setup guide](worker/README.md) for deployment instructions.
+- **Next.js 16** and **React 19**
+- **TypeScript 5.9**
+- **Tailwind CSS 4**
+- **Google Gemini API**
+- **GitHub Pages** and **GitHub Actions**
+- Optional **Cloudflare Workers** proxy
 
-## 🧱 Technology
-
-| Layer | Technology |
-| --- | --- |
-| Framework | Next.js 16 |
-| UI | React 19 |
-| Language | TypeScript |
-| Styling | Tailwind CSS 4 |
-| AI | Google Gemini API |
-| Static hosting | GitHub Pages |
-| Optional API proxy | Cloudflare Workers |
-| Automation | GitHub Actions |
-
-## 🗂️ Project structure
+## 🗂️ Repository map
 
 ```text
-.
-├── .github/
-│   └── workflows/       # CI and GitHub Pages deployment
-├── public/              # Static public assets
-├── src/
-│   ├── app/             # Next.js app entry, layout and global styles
-│   ├── components/      # Chat, composer, exam, result and UI components
-│   └── lib/             # AI, Gemini, lecture, scoring, config and types
-├── tests/               # Automated tests
-├── worker/              # Optional Cloudflare Gemini proxy
-├── .env.example         # Safe environment variable template
-├── package.json
-└── README.md
+src/
+  app/          Next.js entry, metadata and global styles
+  components/   Chat, composer, exam, results and dialogs
+  lib/          Gemini, AI prompts, lecture parsing, scoring and types
+tests/          Automated tests
+worker/         Optional Cloudflare proxy
+public/         App icon, crawler files and static assets
+docs/           Architecture and growth documentation
+.github/        CI, deployment and contribution templates
 ```
 
-For a deeper explanation of the app flow, modules, deployment and maintenance, read **[Project Guide](docs/PROJECT_GUIDE.md)**.
-
-## 🛠️ Deployment
-
-### GitHub Pages
-
-1. Open the repository's **Settings → Pages**.
-2. Set the source to **GitHub Actions**.
-3. Push to `main` or run the **Deploy Pages** workflow manually.
-4. Wait for the workflow to finish, then open the live app.
-
-The deployment workflow is defined in [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
-
-### Optional shared proxy
-
-Follow [`worker/README.md`](worker/README.md) to deploy the Cloudflare Worker, configure its Secrets and Variables, and add the `PROXY_URL` repository variable in GitHub Actions.
+- [Project architecture guide](docs/PROJECT_GUIDE.md)
+- [Discovery, SEO and launch playbook](docs/GROWTH_AND_DISCOVERY.md)
+- [Contributing guide](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
 
 ## 🧪 Quality checks
 
-Before opening a pull request, run:
+Run all checks before submitting changes:
 
 ```bash
 npm run lint
@@ -194,59 +146,60 @@ npm test
 npm run build
 ```
 
-The repository also contains a GitHub Actions CI workflow. A green workflow is useful evidence that its configured checks passed; it is not a guarantee that every user scenario is bug-free.
+GitHub Actions runs the configured checks on pushes to `main` and pull requests. Check the [latest workflow runs](https://github.com/Ka2410/ai-lecture-quiz-generator/actions).
 
-## 🧩 Contributing
+## 🤝 Contributing
 
-Contributions are welcome: bug reports, documentation improvements, accessibility fixes, thoughtful UI polish and tested feature ideas.
+Bug reports, accessibility improvements, tests, translations and thoughtful feature ideas are welcome.
 
 1. Read [CONTRIBUTING.md](CONTRIBUTING.md).
-2. Search existing [issues](https://github.com/Ka2410/ai-lecture-quiz-generator/issues) before opening a new one.
-3. Create a focused branch and make a small, reviewable change.
-4. Run the quality checks listed above.
-5. Open a pull request with a clear summary and test notes.
+2. Search [existing issues](https://github.com/Ka2410/ai-lecture-quiz-generator/issues).
+3. Open a focused issue for larger changes before starting implementation.
+4. Create a branch, make the change and run the quality checks.
+5. Submit a pull request using the repository template.
+
+Please never include private lecture content or credentials in issues and pull requests.
 
 ## 🗺️ Roadmap
 
-Ideas under consideration, not promises or claims that these features already exist:
+These are improvement directions, not claims that the features are already shipped:
 
-- [ ] Add polished product screenshots and a short demo GIF.
-- [ ] Expand automated tests around lecture parsing and exam flows.
-- [ ] Improve accessibility and keyboard navigation.
-- [ ] Add clearer onboarding for personal-key and proxy modes.
-- [ ] Publish a release checklist and versioned changelog.
+- [ ] Add real product screenshots and a short walkthrough video.
+- [ ] Expand automated tests for upload, quiz generation and grading flows.
+- [ ] Improve keyboard and screen-reader accessibility.
+- [ ] Evaluate privacy-conscious product analytics.
+- [ ] Publish versioned releases and a changelog.
+- [ ] Gather feedback from students and educators to improve question quality.
 
-Have an idea? [Open a feature request](https://github.com/Ka2410/ai-lecture-quiz-generator/issues/new).
+Have an idea? [Create a feature request →](https://github.com/Ka2410/ai-lecture-quiz-generator/issues/new?template=feature_request.yml)
 
-## 🙌 Support the project
+## ⭐ Support Mozaker
 
-If Mozaker helps you study, here are meaningful ways to help it grow:
+If Mozaker helps you study, consider giving the repository a **Star**. It bookmarks the project and helps other learners discover it.
 
-- ⭐ **Star this repository** to bookmark it and help others discover it.
-- 🐛 Report reproducible bugs with steps and screenshots.
-- 💡 Suggest improvements that solve a real student problem.
-- 🧑‍💻 Contribute code, tests, translations or documentation.
-- 📣 Share the live app with classmates, students and educators who may find it useful.
+You can also:
+- Report a reproducible bug.
+- Suggest a useful learning feature.
+- Improve docs, tests, accessibility or translations.
+- Share the live app with classmates and educators who may benefit.
 
-A star is appreciated. A useful issue or contribution makes the project better.
+No pressure, and no fake star campaigns. Real users and useful feedback make the project stronger.
 
 ## 👨‍💻 Maintainer
 
-Created and maintained by **[Karam Rabie](https://github.com/Ka2410)**.
+Created by **[Karam Rabie](https://github.com/Ka2410)**.
 
-- GitHub: [@Ka2410](https://github.com/Ka2410)
-- Repository: [ai-lecture-quiz-generator](https://github.com/Ka2410/ai-lecture-quiz-generator)
+- [GitHub profile](https://github.com/Ka2410)
+- [Repository](https://github.com/Ka2410/ai-lecture-quiz-generator)
 
 ## 📄 License
 
-No license file is currently present in this repository. Until a license is added, do not assume that the code is open for reuse, redistribution or commercial use. A repository owner should choose and add an appropriate license before advertising the project as open source.
+No license file is currently included. Until the maintainer adds a license, do not assume the code is licensed for reuse, redistribution or commercial use.
 
 ---
 
 <div align="center">
 
-**Made for better studying. Built in public.** 🎓
-
-If you find Mozaker useful, consider giving it a ⭐
+**Built to make studying more active, focused and understandable.** 🎓
 
 </div>
