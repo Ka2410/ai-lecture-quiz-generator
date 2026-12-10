@@ -254,7 +254,7 @@ export type Flashcard = { id: number; front: string; back: string; topic: string
 
 export async function generateFlashcards(params: { content: string; count?: number; apiKey?: string }): Promise<Flashcard[]> {
   const content = params.content.length > MAX_CONTENT_CHARS
-    ? params.content.slice(0, MAX_CONTENT_CHARS) + "\\n...[تم اقتطاع باقي المحاضرة بسبب الحجم]"
+    ? params.content.slice(0, MAX_CONTENT_CHARS) + "\n...[تم اقتطاع باقي المحاضرة بسبب الحجم]"
     : params.content;
   const count = Math.max(5, Math.min(30, Math.round(params.count ?? 12)));
   const prompt = `حوّل المحاضرة التالية إلى بطاقات مذاكرة للاسترجاع النشط.
