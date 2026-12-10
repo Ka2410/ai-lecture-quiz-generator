@@ -33,6 +33,12 @@ docker compose up --build        # http://localhost:3000
 ```
 بعد كل push على `main` بتتبني صورة وتتنشر على GHCR: `ghcr.io/<owner>/<repo>:latest`.
 
+## النشر على Render
+1. ادخل https://dashboard.render.com ← **New** ← **Blueprint** ← اربط حساب GitHub واختار الـ repo.
+2. Render هيقرا `render.yaml` ويبني الـ Dockerfile.
+3. حط `GEMINI_API_KEY` لما يسألك (أو سيبه فاضي).
+4. بعد دقايق هتلاقي الرابط جاهز. الباقة المجانية بتنام بعد فترة خمول وأول فتح بياخد شوية وقت.
+
 ## المتغيرات
 | المتغير | الوصف |
 |---|---|
