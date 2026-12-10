@@ -5,7 +5,8 @@ export function normalizeFlashcards(
   sourceText: string,
   requestedCount: number,
 ): Flashcard[] {
-  const count = Math.max(5, Math.min(30, Math.round(requestedCount)));
+  const safeCount = Number.isFinite(requestedCount) ? Math.round(requestedCount) : 12;
+  const count = Math.max(5, Math.min(30, safeCount));
   const items = Array.isArray(input) ? input : [];
   const cards: Flashcard[] = [];
 
