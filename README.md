@@ -16,9 +16,10 @@
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript">
   <img alt="Gemini" src="https://img.shields.io/badge/AI-Gemini-8E75B2?style=for-the-badge&logo=googlegemini">
+  <img alt="License" src="https://img.shields.io/badge/License-PolyForm_Noncommercial-blue">
 </p>
 
-[Features](#-what-mozaker-does) · [How it works](#-how-it-works) · [Run locally](#-run-locally) · [Privacy](#-privacy--api-keys) · [Contributing](#-contributing)
+[Features](#-what-mozaker-does) · [How it works](#-how-it-works) · [Run locally](#-run-locally) · [Privacy](#-privacy--api-keys) · [Roadmap](#-product-roadmap) · [Contributing](#-contributing)
 
 </div>
 
@@ -134,6 +135,7 @@ docs/           Architecture and growth documentation
 
 - [Project architecture guide](docs/PROJECT_GUIDE.md)
 - [Discovery, SEO and launch playbook](docs/GROWTH_AND_DISCOVERY.md)
+- [Launch kit: demo script, launch copy and community checklist](docs/LAUNCH_KIT.md)
 - [Contributing guide](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 - [Changelog](CHANGELOG.md)
@@ -163,16 +165,17 @@ Bug reports, accessibility improvements, tests, translations and thoughtful feat
 
 Please never include private lecture content or credentials in issues and pull requests.
 
-## 🗺️ Roadmap
+## 🧭 Product roadmap
 
-These are improvement directions, not claims that the features are already shipped:
+The following are planned improvements, not features currently shipped:
 
-- [ ] Add real product screenshots and a short walkthrough video.
-- [ ] Expand automated tests for upload, quiz generation and grading flows.
-- [ ] Improve keyboard and screen-reader accessibility.
-- [ ] Evaluate privacy-conscious product analytics.
-- [ ] Publish versioned releases and a changelog.
-- [ ] Gather feedback from students and educators to improve question quality.
+- [ ] Flashcards generated from lecture content.
+- [ ] Traceable question sources with validated excerpts.
+- [ ] Privacy-conscious learning analytics.
+- [ ] A connected weak-topic review flow using flashcards and focused exams.
+- [ ] Real application screenshots and a recorded walkthrough.
+
+See [docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md) for scope and acceptance criteria.
 
 Have an idea? [Create a feature request →](https://github.com/Ka2410/ai-lecture-quiz-generator/issues/new?template=feature_request.yml)
 
@@ -197,7 +200,7 @@ Created by **[Karam Rabie](https://github.com/Ka2410)**.
 
 ## 📄 License
 
-No license file is currently included. Until the maintainer adds a license, do not assume the code is licensed for reuse, redistribution or commercial use.
+The project code is licensed under [PolyForm Noncommercial License 1.0.0](LICENSE). You may use, modify, and redistribute the software for permitted noncommercial purposes. Commercial use is not granted by this license and requires separate permission from the maintainer. Read the complete license before using or redistributing the project.
 
 ---
 
