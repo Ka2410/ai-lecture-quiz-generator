@@ -170,23 +170,7 @@ export default function ExamRunner({ exam, submitting, onAnswer, onGo, onSubmit 
         </div>
       </footer>
 
-      {confirm && !submitting && (
-                />
-              );
-            })}
-          </div>
-          <button
-            type="button"
-            onClick={() => onGo(exam.current + 1)}
-            disabled={exam.current === total - 1}
-            className="rounded-full border border-line px-5 py-2 text-sm hover:bg-surface2 disabled:opacity-40"
-          >
-            التالي ←
-          </button>
-        </div>
-      </footer>
-
-      {confirm && !submitting && (
+            {confirm && !submitting && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true">
           <div className="w-full max-w-sm rounded-3xl border border-line bg-bg p-6 shadow-xl">
             <h3 className="font-serif text-xl font-semibold">تسلّم الامتحان؟</h3>
