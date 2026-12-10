@@ -28,6 +28,17 @@ import type {
 // كل الحالة بتتخزن في sessionStorage: بتفضل لحد ما التاب يتقفل وبعدها بتتمسح
 const STORE_KEY = "mozaker:v1";
 const KEY_STORE = "mozaker:gemini-key";
+const FLASHCARD_STORE = "mozaker:flashcards:v1";
+
+function loadSavedFlashcards(): Flashcard[] {
+  try {
+    const raw = localStorage.getItem(FLASHCARD_STORE);
+    const parsed = raw ? JSON.parse(raw) as { lectureTitle?: string; cards?: Flashcard[] } : null;
+    return Array.isArray(parsed?.cards) && parsed.lectureTitle ? parsed.cards : [];
+  } catch {
+    return [];
+  }
+}
 
 type S = {
   lecture: Lecture | null;
@@ -81,7 +92,7 @@ export default function ChatApp() {
   const [error, setError] = useState("");
   const [userKey, setUserKey] = useState<string>(loadKey);
   const [showKey, setShowKey] = useState(false);
-  const [flashcards, setFlashcards] = useState<Flashcard[]>([]);
+  const [flashcards, setFlashcards] = useState<Flashcard[]>(loadSavedFlashcards);
   const [showFlashcards, setShowFlashcards] = useState(false);
   const bottom = useRef<HTMLDivElement>(null);
   const gradingRef = useRef(false);
@@ -111,6 +122,7 @@ export default function ChatApp() {
     try {
       const cards = await generateFlashcards({ content: lecture.content, count: 15, apiKey: userKey || undefined });
       setFlashcards(cards);
+      try { localStorage.setItem(FLASHCARD_STORE, JSON.stringify({ lectureTitle: lecture.title, cards })); } catch {}
       setShowFlashcards(true);
     } catch (e) {
       setError(e instanceof Error ? e.message : "تعذر إنشاء البطاقات");
@@ -314,6 +326,9 @@ export default function ChatApp() {
   }, [userKey]);
 
   function newLecture() {
+    setFlashcards([]);
+    setShowFlashcards(false);
+    try { localStorage.removeItem(FLASHCARD_STORE); } catch {}
     if (!window.confirm("هتبدأ من الأول وكل اللي فات هيتمسح. متأكد؟")) return;
     gradingRef.current = false;
     update(() => EMPTY);
