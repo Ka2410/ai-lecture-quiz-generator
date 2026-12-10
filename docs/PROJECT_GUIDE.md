@@ -46,6 +46,9 @@ Mozaker is a browser-based AI lecture quiz generator. A learner provides lecture
 | `worker/` | Optional Cloudflare Worker proxy |
 | `.github/workflows/ci.yml` | Continuous integration checks |
 | `.github/workflows/pages.yml` | GitHub Pages deployment |
+| `.github/ISSUE_TEMPLATE/` | Structured bug and feature reports |
+| `SECURITY.md` | Responsible vulnerability reporting |
+| `docs/GROWTH_AND_DISCOVERY.md` | Ethical discovery, SEO and launch playbook |
 
 ## 4. Architecture at a glance
 
@@ -152,7 +155,11 @@ For each release:
 6. Update the README and changelog when user-visible behavior changes.
 7. Review open issues and security alerts.
 
-## 11. Project links
+## 11. Discovery and search metadata
+
+The app defines Arabic-first page metadata, canonical URL, Open Graph and Twitter summary metadata, crawler directives and a sitemap. Search engines decide when and how to index the site; these files improve clarity but do not guarantee rankings. Keep the canonical URL, sitemap and GitHub Pages URL synchronized if the repository is renamed.
+
+## 12. Project links
 
 - [Live app](https://ka2410.github.io/ai-lecture-quiz-generator/)
 - [Repository](https://github.com/Ka2410/ai-lecture-quiz-generator)
