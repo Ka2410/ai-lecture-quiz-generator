@@ -4,40 +4,39 @@ import { useEffect, useMemo, useState } from "react";
 import type { Flashcard } from "@/lib/ai";
 
 export default function FlashcardStudy({ cards, onClose }: { cards: Flashcard[]; onClose: () => void }) {
-  const [index, setIndex] = useState(0);
-  const [flipped, setFlipped] = useState(false);
-  const [known, setKnown] = useState<number[]>([]);
-  const [review, setReview] = useState<number[]>([]);
-  const [completed, setCompleted] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
   const progressKey = useMemo(() => {
     const source = cards.map((item) => item.front).join("|");
     let hash = 2166136261;
     for (let i = 0; i < source.length; i++) hash = Math.imul(hash ^ source.charCodeAt(i), 16777619);
     return "mozaker:flashcard-progress:v1:" + (hash >>> 0).toString(36);
   }, [cards]);
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(progressKey);
+      const saved = raw ? JSON.parse(raw) as { index?: number; known?: number[]; review?: number[]; completed?: boolean } : {};
+      return {
+        index: Math.max(0, Math.min(cards.length - 1, Number.isInteger(saved.index) ? saved.index as number : 0)),
+        known: Array.isArray(saved.known) ? saved.known.filter((id) => cards.some((item) => item.id === id)) : [],
+        review: Array.isArray(saved.review) ? saved.review.filter((id) => cards.some((item) => item.id === id)) : [],
+        completed: saved.completed === true,
+      };
+    } catch {
+      return { index: 0, known: [] as number[], review: [] as number[], completed: false };
+    }
+  }
+  const [initialProgress] = useState(loadProgress);
+  const [index, setIndex] = useState(initialProgress.index);
+  const [flipped, setFlipped] = useState(false);
+  const [known, setKnown] = useState<number[]>(initialProgress.known);
+  const [review, setReview] = useState<number[]>(initialProgress.review);
+  const [completed, setCompleted] = useState(initialProgress.completed);
   const card = cards[index];
 
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(progressKey);
-      if (raw) {
-        const saved = JSON.parse(raw) as { index?: number; known?: number[]; review?: number[]; completed?: boolean };
-        setIndex(Math.max(0, Math.min(cards.length - 1, Number.isInteger(saved.index) ? saved.index as number : 0)));
-        setKnown(Array.isArray(saved.known) ? saved.known.filter((id) => cards.some((item) => item.id === id)) : []);
-        setReview(Array.isArray(saved.review) ? saved.review.filter((id) => cards.some((item) => item.id === id)) : []);
-        setCompleted(saved.completed === true);
-      }
-    } catch {}
-    setHydrated(true);
-  }, [cards, progressKey]);
-
-  useEffect(() => {
-    if (!hydrated) return;
-    try {
       localStorage.setItem(progressKey, JSON.stringify({ index, known, review, completed }));
     } catch {}
-  }, [hydrated, progressKey, index, known, review, completed]);
+  }, [progressKey, index, known, review, completed]);
   const progress = useMemo(() => cards.length ? Math.round(((completed ? cards.length : index + 1) / cards.length) * 100) : 0, [index, cards.length, completed]);
 
   function move(next: number) {
