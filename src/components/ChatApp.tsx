@@ -431,7 +431,7 @@ export default function ChatApp() {
                 if (m.hidden) return null;
                 if (m.resultIndex !== undefined) {
                   const r = s.results[m.resultIndex];
-                  return r ? <ResultCard key={m.id} result={r} onPracticeWeak={() => generate(s.config.count && s.config.minutes && s.config.questionType && s.config.difficulty ? s.config as ExamConfig : { count: 10, minutes: 10, questionType: "mixed", difficulty: "medium" }, "weak")} /> : null;
+                  return r ? <ResultCard key={m.id} result={r} history={s.results} onPracticeWeak={() => generate(s.config.count && s.config.minutes && s.config.questionType && s.config.difficulty ? s.config as ExamConfig : { count: 10, minutes: 10, questionType: "mixed", difficulty: "medium" }, "weak")} /> : null;
                 }
                 if (m.role === "user") {
                   return (
