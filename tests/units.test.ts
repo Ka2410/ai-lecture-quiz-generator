@@ -73,3 +73,33 @@ test("worker: blocks unknown origin, proxies with secret key", async () => {
     globalThis.fetch = realFetch;
   }
 });
+
+import { normalizeFlashcards } from "../src/lib/flashcards.ts";
+
+test("normalizeFlashcards validates fields, deduplicates, and assigns stable ids", () => {
+  const source = "Recursion repeats a process until a base case is reached.";
+  const cards = normalizeFlashcards([
+    { front: " What is recursion? ", back: "A process that repeats.", topic: "Recursion", sourceExcerpt: "Recursion repeats a process" },
+    { front: "what is recursion?", back: "Duplicate card", topic: "Recursion" },
+    { front: "Bad card", back: "", topic: "Invalid" },
+    { front: "What is the base case?", back: "The stopping condition.", topic: "Recursion", sourceExcerpt: "This quote is not in the lecture." },
+  ], source, 10);
+
+  assert.equal(cards.length, 2);
+  assert.equal(cards[0].id, 1);
+  assert.equal(cards[0].front, "What is recursion?");
+  assert.equal(cards[0].sourceExcerpt, "Recursion repeats a process");
+  assert.equal(cards[1].id, 2);
+  assert.equal(cards[1].sourceExcerpt, undefined);
+});
+
+test("normalizeFlashcards clamps count and rejects malformed input", () => {
+  assert.deepEqual(normalizeFlashcards(null, "Lecture text", 10), []);
+  const tooMany = Array.from({ length: 35 }, (_, i) => ({
+    front: `Question ${i}`,
+    back: "Answer",
+    topic: "Topic",
+  }));
+  assert.equal(normalizeFlashcards(tooMany, "Lecture text", 99).length, 30);
+  assert.equal(normalizeFlashcards(tooMany, "Lecture text", 1).length, 5);
+});
