@@ -54,9 +54,10 @@ export default function ExamRunner({ exam, submitting, onAnswer, onGo, onSubmit 
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
           <div className="min-w-0">
             <p className="text-xs text-muted">سؤال {exam.current + 1} من {total} • اتجاوب {answered}</p>
-            <div className="mt-1 h-1.5 w-40 overflow-hidden rounded-full bg-surface2" aria-hidden>
+            <div className="mt-1 h-1.5 w-40 max-w-[38vw] overflow-hidden rounded-full bg-surface2" aria-hidden>
               <div className="h-full rounded-full bg-accent transition-all" style={{ width: `${pct}%` }} />
             </div>
+            {low && <p className="mt-1 text-xs font-medium text-bad" aria-live="polite">باقي أقل من دقيقة، راجع إجاباتك.</p>}
           </div>
           <div
             role="timer"
@@ -146,28 +147,30 @@ export default function ExamRunner({ exam, submitting, onAnswer, onGo, onSubmit 
       </main>
 
       <footer className="border-t border-line bg-bg">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
-          <button
-            type="button"
-            onClick={() => onGo(exam.current - 1)}
-            disabled={exam.current === 0}
-            className="rounded-full border border-line px-5 py-2 text-sm hover:bg-surface2 disabled:opacity-40"
-          >
-            → السابق
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-4 py-3">
+          <button type="button" onClick={() => onGo(exam.current - 1)} disabled={exam.current === 0} className="rounded-full border border-line px-3 py-2 text-sm hover:bg-surface2 disabled:opacity-40 sm:px-5">
+            السابق
           </button>
-          <div className="flex max-w-[50%] flex-wrap justify-center gap-1.5" aria-label="التنقل بين الأسئلة">
+          <div className="grid max-w-[58%] grid-cols-6 gap-1.5 sm:flex sm:max-w-[55%] sm:flex-wrap sm:justify-center" role="group" aria-label="التنقل بين الأسئلة">
             {exam.questions.map((x, i) => {
               const done = (exam.answers[x.id] ?? "").trim() !== "";
               return (
-                <button
-                  key={x.id}
-                  type="button"
-                  onClick={() => onGo(i)}
-                  aria-label={`سؤال ${i + 1}${done ? " (متجاوب)" : ""}`}
-                  aria-current={i === exam.current}
-                  className={`h-3 w-3 rounded-full transition ${
-                    i === exam.current ? "bg-accent ring-2 ring-accent/30" : done ? "bg-accent/50" : "bg-line"
-                  }`}
+                <button key={x.id} type="button" onClick={() => onGo(i)}
+                  aria-label={`سؤال ${i + 1}${done ? " (تمت الإجابة)" : " (لم تتم الإجابة)"}`}
+                  aria-current={i === exam.current ? "step" : undefined}
+                  className={`flex h-7 min-w-7 items-center justify-center rounded-lg text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${i === exam.current ? "bg-accent text-white ring-2 ring-accent/30" : done ? "bg-accent-soft text-accent" : "bg-surface2 text-muted"}`}>
+                  {i + 1}
+                </button>
+              );
+            })}
+          </div>
+          <button type="button" onClick={() => onGo(exam.current + 1)} disabled={exam.current === total - 1} className="rounded-full border border-line px-3 py-2 text-sm hover:bg-surface2 disabled:opacity-40 sm:px-5">
+            التالي
+          </button>
+        </div>
+      </footer>
+
+      {confirm && !submitting && (
                 />
               );
             })}
