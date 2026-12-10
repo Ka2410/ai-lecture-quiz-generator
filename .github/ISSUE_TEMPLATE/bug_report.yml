@@ -1,0 +1,40 @@
+name: Bug report
+description: Report a reproducible problem in Mozaker
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Please remove API keys, private lecture content and personal data from screenshots or logs."
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open... 2. Upload... 3. Click..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+  - type: input
+    id: device
+    attributes:
+      label: Device and operating system
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or sanitized logs
