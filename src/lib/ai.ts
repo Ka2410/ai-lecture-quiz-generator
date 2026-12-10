@@ -98,7 +98,11 @@ ${content}
     const explanation = typeof q.explanation === "string" ? q.explanation.trim() : "";
     const topic = typeof q.topic === "string" && q.topic.trim() ? q.topic.trim().slice(0, 40) : "عام";
     if (!prompt) continue;
-    const excerptRaw = typeof q.sourceExcerpt === "string" ? q.sourceExcerpt.trim() : "";\n    const normalizedContent = content.toLocaleLowerCase();\n    const sourceExcerpt = excerptRaw.length >= 12 && normalizedContent.includes(excerptRaw.toLocaleLowerCase()) ? excerptRaw : undefined;\n    const sourceHeading = typeof q.sourceHeading === "string" && q.sourceHeading.trim() && content.includes(q.sourceHeading.trim()) ? q.sourceHeading.trim().slice(0, 120) : undefined;\n    const base = { id: out.length + 1, prompt, explanation, topic, sourceExcerpt, sourceHeading };
+    const excerptRaw = typeof q.sourceExcerpt === "string" ? q.sourceExcerpt.trim() : "";
+    const normalizedContent = content.toLocaleLowerCase();
+    const sourceExcerpt = excerptRaw.length >= 12 && normalizedContent.includes(excerptRaw.toLocaleLowerCase()) ? excerptRaw : undefined;
+    const sourceHeading = typeof q.sourceHeading === "string" && q.sourceHeading.trim() && content.includes(q.sourceHeading.trim()) ? q.sourceHeading.trim().slice(0, 120) : undefined;
+    const base = { id: out.length + 1, prompt, explanation, topic, sourceExcerpt, sourceHeading };
 
     if (type === "mcq") {
       const options = Array.isArray(q.options) ? q.options.map((o) => String(o).trim()).filter(Boolean) : [];
