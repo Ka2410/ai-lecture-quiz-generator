@@ -10,6 +10,8 @@ export type Question = {
   correctAnswer: string; // mcq: رقم الخيار، tf: true/false، short: إجابة نموذجية
   explanation: string;
   topic: string;
+  sourceExcerpt?: string;
+  sourceHeading?: string;
 };
 
 export type ExamConfig = {
