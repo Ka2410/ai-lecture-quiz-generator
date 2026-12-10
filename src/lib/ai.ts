@@ -73,10 +73,12 @@ export async function generateExamQuestions(params: {
 - مقالي: اطلب شرحاً أو تعريفاً أو مقارنة، واكتب modelAnswer مختصرة وصحيحة.
 - topic: اسم الموضوع/الجزء الذي يتبعه السؤال في 2 إلى 4 كلمات (مثال: "الميتوكوندريا"). استخدم أسماء متسقة لنفس الموضوع.
 - explanation: جملة أو جملتان توضح لماذا الإجابة صحيحة.
+- sourceExcerpt: اقتباس قصير حرفي من نص المحاضرة يدعم الإجابة (من 8 إلى 30 كلمة). لا تخترع اقتباساً.
+- sourceHeading: أقرب عنوان موجود حرفياً في المحاضرة، أو نص فارغ إذا لم يوجد.
 
 أعد JSON فقط بهذا الشكل بدون أي نص إضافي:
 {"questions":[
- {"type":"mcq","topic":"...","prompt":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"..."},
+ {"type":"mcq","topic":"...","prompt":"...","options":["...","...","...","..."],"correctIndex":0,"explanation":"...","sourceExcerpt":"...","sourceHeading":"..."},
  {"type":"tf","topic":"...","prompt":"...","correctAnswer":true,"explanation":"..."},
  {"type":"short","topic":"...","prompt":"...","modelAnswer":"...","explanation":"..."}
 ]}
@@ -96,7 +98,7 @@ ${content}
     const explanation = typeof q.explanation === "string" ? q.explanation.trim() : "";
     const topic = typeof q.topic === "string" && q.topic.trim() ? q.topic.trim().slice(0, 40) : "عام";
     if (!prompt) continue;
-    const base = { id: out.length + 1, prompt, explanation, topic };
+    const excerptRaw = typeof q.sourceExcerpt === "string" ? q.sourceExcerpt.trim() : "";\n    const normalizedContent = content.toLocaleLowerCase();\n    const sourceExcerpt = excerptRaw.length >= 12 && normalizedContent.includes(excerptRaw.toLocaleLowerCase()) ? excerptRaw : undefined;\n    const sourceHeading = typeof q.sourceHeading === "string" && q.sourceHeading.trim() && content.includes(q.sourceHeading.trim()) ? q.sourceHeading.trim().slice(0, 120) : undefined;\n    const base = { id: out.length + 1, prompt, explanation, topic, sourceExcerpt, sourceHeading };
 
     if (type === "mcq") {
       const options = Array.isArray(q.options) ? q.options.map((o) => String(o).trim()).filter(Boolean) : [];
@@ -241,4 +243,38 @@ ${transcript}`;
     action: wantsGenerate ? "generate" : "none",
     focus: parsed.focus === "weak" ? "weak" : "all",
   };
+}
+
+
+export type Flashcard = { id: number; front: string; back: string; topic: string; sourceExcerpt?: string };
+
+export async function generateFlashcards(params: { content: string; count?: number; apiKey?: string }): Promise<Flashcard[]> {
+  const content = params.content.length > MAX_CONTENT_CHARS
+    ? params.content.slice(0, MAX_CONTENT_CHARS) + "\\n...[تم اقتطاع باقي المحاضرة بسبب الحجم]"
+    : params.content;
+  const count = Math.max(5, Math.min(30, Math.round(params.count ?? 12)));
+  const prompt = `حوّل المحاضرة التالية إلى بطاقات مذاكرة للاسترجاع النشط.
+- أنشئ ${count} بطاقة بالضبط إن أمكن، وكل بطاقة تختبر فكرة واحدة فقط.
+- front سؤال أو مصطلح واضح، وback إجابة موجزة من المحاضرة.
+- topic اسم موضوع ثابت وقصير.
+- sourceExcerpt اقتباس حرفي قصير من نص المحاضرة يدعم الإجابة. لا تخترع اقتباساً.
+- لا تستخدم أي معرفة خارج المحاضرة.
+أعد JSON فقط: {"cards":[{"front":"...","back":"...","topic":"...","sourceExcerpt":"..."}]}
+=== المحاضرة ===
+${content}
+=== نهاية المحاضرة ===`;
+  const raw = await callGemini([{ text: prompt }], { json: true, temperature: 0.4, maxOutputTokens: 16384, apiKey: params.apiKey });
+  const parsed = parseModelJson<{ cards?: Array<Record<string, unknown>> }>(raw);
+  const cards: Flashcard[] = [];
+  for (const item of Array.isArray(parsed.cards) ? parsed.cards : []) {
+    const front = typeof item.front === "string" ? item.front.trim() : "";
+    const back = typeof item.back === "string" ? item.back.trim() : "";
+    const topic = typeof item.topic === "string" && item.topic.trim() ? item.topic.trim().slice(0, 40) : "عام";
+    const rawExcerpt = typeof item.sourceExcerpt === "string" ? item.sourceExcerpt.trim() : "";
+    const sourceExcerpt = rawExcerpt.length >= 12 && content.toLocaleLowerCase().includes(rawExcerpt.toLocaleLowerCase()) ? rawExcerpt : undefined;
+    if (!front || !back || front.length > 500 || back.length > 1200) continue;
+    cards.push({ id: cards.length + 1, front, back, topic, sourceExcerpt });
+  }
+  if (!cards.length) throw new GeminiError("ماقدرتش أجهّز بطاقات موثوقة من المحاضرة. جرّب تاني.");
+  return cards.slice(0, count).map((card, index) => ({ ...card, id: index + 1 }));
 }
