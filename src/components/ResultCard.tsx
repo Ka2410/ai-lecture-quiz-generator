@@ -7,14 +7,13 @@ export default function ResultCard({ result, onPracticeWeak }: { result: ExamRes
   const partial = result.graded.filter((g) => g.points > 0 && g.points < 0.999).length;
   const wrong = result.graded.length - correct - partial;
   const tone = percent >= 75 ? "text-ok" : percent >= 50 ? "text-warn" : "text-bad";
-  const topics = Object.values(result.graded.reduce<Record<string, { total: number; earned: number; count: number }>>((acc, item) => {
+  const topics = Object.entries(result.graded.reduce<Record<string, { earned: number; count: number }>>((acc, item) => {
     const name = item.question.topic?.trim() || "موضوع عام";
-    acc[name] ??= { total: 0, earned: 0, count: 0 };
-    acc[name].total += 1;
+    acc[name] ??= { earned: 0, count: 0 };
     acc[name].earned += item.points;
     acc[name].count += 1;
     return acc;
-  }, {})).map((topic, index) => ({ ...topic, name: Object.keys(result.graded.reduce<Record<string, number>>((a, item) => { const n = item.question.topic?.trim() || "موضوع عام"; a[n] = (a[n] ?? 0) + 1; return a; }, {}))[index] })).sort((a, b) => a.earned / a.count - b.earned / b.count);
+  }, {})).map(([name, topic]) => ({ name, ...topic })).sort((a, b) => a.earned / a.count - b.earned / b.count);
 
   return (
     <div className="fade-up rounded-3xl border border-line bg-surface p-5">
