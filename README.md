@@ -134,6 +134,7 @@ docs/           Architecture and growth documentation
 - [Discovery, SEO and launch playbook](docs/GROWTH_AND_DISCOVERY.md)
 - [Contributing guide](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
+- [Changelog](CHANGELOG.md)
 
 ## 🧪 Quality checks
 
