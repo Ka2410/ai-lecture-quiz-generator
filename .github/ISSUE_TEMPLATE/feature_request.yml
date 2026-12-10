@@ -1,0 +1,32 @@
+name: Feature request
+description: Suggest an improvement for learners
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What student problem does this solve?
+      description: Start with the learning problem, not only the proposed feature.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: audience
+    attributes:
+      label: Who benefits most?
+      options:
+        - University students
+        - School students
+        - Teachers and educators
+        - Developers and contributors
+        - Everyone
