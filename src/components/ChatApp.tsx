@@ -363,19 +363,45 @@ export default function ChatApp() {
 
       {empty ? (
         <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-4 pb-24">
-          <Sparkle size={44} />
-          <h1 className="mt-5 text-center font-serif text-4xl font-semibold leading-snug">عايز تذاكر إيه النهارده؟</h1>
-          <p className="mt-3 max-w-md text-center leading-8 text-muted">
-            ارفع محاضرتك وأنا أعملك امتحان على مقاسك، وبعد ما تخلّصه أشرحلك غلطت فين.
-          </p>
-          <div className="mt-8 w-full">
-            <Composer disabled={Boolean(busy)} allowAttach placeholder={placeholder} onSend={handleSend} />
+          <div className="w-full max-w-xl">
+            <div className="mb-5 flex justify-center">
+              <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent-soft px-3 py-1.5 text-xs font-semibold text-accent">
+                <Sparkle size={15} /> مساعد مذاكرة بالذكاء الاصطناعي
+              </span>
+            </div>
+            <h1 className="text-center font-serif text-4xl font-semibold leading-[1.35] tracking-tight sm:text-5xl">
+              محاضرتك تتحول لامتحان في دقائق.
+            </h1>
+            <p className="mx-auto mt-4 max-w-lg text-center text-base leading-8 text-muted sm:text-lg">
+              ارفع ملف المحاضرة، اختار شكل الامتحان ومستواه، وبعد الحل افهم أخطاءك وراجع نقاط ضعفك.
+            </p>
+            <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-3">
+              {[
+                { icon: "📄", title: "ارفع محاضرتك", desc: "PDF أو صورة أو نص" },
+                { icon: "🧠", title: "ولّد امتحانك", desc: "على المستوى اللي تختاره" },
+                { icon: "🎯", title: "حلّل مستواك", desc: "راجع أخطاءك بذكاء" },
+              ].map((item) => (
+                <div key={item.title} className="rounded-2xl border border-line bg-surface/80 p-3 text-center sm:p-4">
+                  <span className="text-2xl" aria-hidden>{item.icon}</span>
+                  <p className="mt-2 text-sm font-semibold">{item.title}</p>
+                  <p className="mt-1 hidden text-xs leading-5 text-muted sm:block">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 rounded-[1.75rem] border border-line bg-surface p-2 shadow-[0_12px_45px_rgba(50,35,20,0.07)] sm:p-3">
+              <div className="mb-2 flex items-center justify-between px-2 pt-1">
+                <span className="text-sm font-semibold">ابدأ بمحاضرتك</span>
+                <span className="text-xs text-muted">ملف أو نص</span>
+              </div>
+              <Composer disabled={Boolean(busy)} allowAttach placeholder={placeholder} onSend={handleSend} />
+              <p className="px-2 pb-1 pt-2 text-center text-xs text-muted">يدعم PDF والصور وملفات TXT وMarkdown، أو الصق نص المحاضرة.</p>
+            </div>
+            {busy && <div className="mt-4"><Typing label={BUSY_LABEL[busy]} /></div>}
+            {error && <div className="mt-4"><ErrorBox text={error} /></div>}
+            <p className="mt-5 text-center text-xs leading-6 text-muted">
+              محتوى المحاضرة والمحادثة محفوظان مؤقتًا في جلسة التبويب. مفتاح Gemini، إن أضفته، يُحفظ محليًا في المتصفح. وتُرسل طلبات الذكاء الاصطناعي إلى Google أو خادم البروكسي المهيأ.
+            </p>
           </div>
-          {busy && <Typing label={BUSY_LABEL[busy]} />}
-          {error && <ErrorBox text={error} />}
-          <p className="mt-6 text-center text-xs text-muted">
-            كل حاجة بتحصل في متصفحك ومفيش حاجة بتتحفظ. بتتمسح لما تقفل التاب.
-          </p>
         </main>
       ) : (
         <>
@@ -385,7 +411,7 @@ export default function ChatApp() {
                 if (m.hidden) return null;
                 if (m.resultIndex !== undefined) {
                   const r = s.results[m.resultIndex];
-                  return r ? <ResultCard key={m.id} result={r} /> : null;
+                  return r ? <ResultCard key={m.id} result={r} onPracticeWeak={() => generate(s.config.count && s.config.minutes && s.config.questionType && s.config.difficulty ? s.config as ExamConfig : { count: 10, minutes: 10, questionType: "mixed", difficulty: "medium" }, "weak")} /> : null;
                 }
                 if (m.role === "user") {
                   return (
