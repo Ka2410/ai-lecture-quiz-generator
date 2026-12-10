@@ -488,7 +488,9 @@ export default function ChatApp() {
         </>
       )}
 
-      {showFlashcards && flashcards.length > 0 && <FlashcardStudy cards={flashcards} onClose={() => setShowFlashcards(false)} />}\n\n      {s.exam && (
+      {showFlashcards && flashcards.length > 0 && <FlashcardStudy cards={flashcards} onClose={() => setShowFlashcards(false)} />}
+
+      {s.exam && (
         <ExamRunner
           exam={s.exam}
           submitting={busy === "grade"}
