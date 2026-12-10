@@ -353,9 +353,14 @@ export default function ChatApp() {
           </div>
           <div className="flex items-center gap-1">
             {s.lecture && (
-              <button type="button" onClick={newLecture} className="rounded-full px-3 py-1.5 text-sm text-muted hover:bg-surface2 hover:text-fg">
-                محاضرة جديدة
-              </button>
+              <>
+                <button type="button" onClick={createFlashcards} disabled={Boolean(busy)} className="rounded-full px-3 py-1.5 text-sm text-accent hover:bg-accent-soft disabled:opacity-40">
+                  {busy === "flashcards" ? "جاري تجهيز البطاقات..." : "بطاقات المذاكرة"}
+                </button>
+                <button type="button" onClick={newLecture} className="rounded-full px-3 py-1.5 text-sm text-muted hover:bg-surface2 hover:text-fg">
+                  محاضرة جديدة
+                </button>
+              </>
             )}
             <button
               type="button"
