@@ -6,8 +6,9 @@ import ExamRunner from "./ExamRunner";
 import KeyDialog from "./KeyDialog";
 import Markdown from "./Markdown";
 import ResultCard from "./ResultCard";
+import FlashcardStudy from "./FlashcardStudy";
 import Sparkle from "./Sparkle";
-import { chatTurn, generateExamQuestions, gradeShortAnswers } from "@/lib/ai";
+import { chatTurn, generateExamQuestions, generateFlashcards, gradeShortAnswers, type Flashcard } from "@/lib/ai";
 import { isCompleteConfig } from "@/lib/config";
 import { HAS_PROXY } from "@/lib/gemini";
 import { extractLecture } from "@/lib/lecture";
@@ -64,12 +65,13 @@ const msg = (role: ChatMessage["role"], content: string, extra: Partial<ChatMess
   ...extra,
 });
 
-type Busy = "" | "extract" | "chat" | "generate" | "grade";
+type Busy = "" | "extract" | "chat" | "generate" | "grade" | "flashcards";
 const BUSY_LABEL: Record<Exclude<Busy, "">, string> = {
   extract: "بقرا المحاضرة...",
   chat: "بكتب...",
   generate: "بجهّز أسئلة الامتحان، ثواني...",
   grade: "بصحّح إجاباتك...",
+  flashcards: "بجهّز بطاقات المذاكرة...",
 };
 
 export default function ChatApp() {
@@ -79,6 +81,8 @@ export default function ChatApp() {
   const [error, setError] = useState("");
   const [userKey, setUserKey] = useState<string>(loadKey);
   const [showKey, setShowKey] = useState(false);
+  const [flashcards, setFlashcards] = useState<Flashcard[]>([]);
+  const [showFlashcards, setShowFlashcards] = useState(false);
   const bottom = useRef<HTMLDivElement>(null);
   const gradingRef = useRef(false);
 
@@ -98,6 +102,22 @@ export default function ChatApp() {
   }, [s.messages.length, busy, s.showCard]);
 
   const needsKey = !HAS_PROXY && !userKey;
+
+  async function createFlashcards() {
+    const lecture = sRef.current.lecture;
+    if (!lecture || busy) return;
+    setBusy("flashcards");
+    setError("");
+    try {
+      const cards = await generateFlashcards({ content: lecture.content, count: 15, apiKey: userKey || undefined });
+      setFlashcards(cards);
+      setShowFlashcards(true);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "تعذر إنشاء البطاقات");
+    } finally {
+      setBusy("");
+    }
+  }
 
   // ---------- الشات ----------
   async function callChat(phase: S["phase"]) {
@@ -468,7 +488,7 @@ export default function ChatApp() {
         </>
       )}
 
-      {s.exam && (
+      {showFlashcards && flashcards.length > 0 && <FlashcardStudy cards={flashcards} onClose={() => setShowFlashcards(false)} />}\n\n      {s.exam && (
         <ExamRunner
           exam={s.exam}
           submitting={busy === "grade"}
